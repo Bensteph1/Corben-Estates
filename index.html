@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Corben Estates</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="ambient shapes">
+    <span class="blob e"></span>
+    <span class="blob m"></span>
+    <span class="blob y"></span>
+  </div>
+
+  <nav class="site nav">
+    <div class="logo">Corben Estates</div>
+    <button class="burger" onclick="document.querySelector('.links').classList.toggle('open')">☰</button>
+    <ul class="links">
+      <li data-nav="home" class="active" onclick="showPage('home',this)">Home</li>
+      <li data-nav="about" onclick="showPage('about',this)">About</li>
+      <li data-nav="faq" onclick="showPage('faq',this)">FAQ</li>
+      <li data-nav="contact" onclick="showPage('contact',this)">Contact</li>
+      <li data-nav="dashboard" onclick="showPage('dashboard',this)">Dashboard</li>
+    </ul>
+    <div class="actions">
+      <button class="ghost" onclick="showPage('auth')">Log in</button>
+      <button class="solid" onclick="showPage('auth')">Sign up</button>
+    </div>
+  </nav>
+
+  <!-- HOME -->
+  <div class="page active" id="home">
+    <section class="hero wrapper">
+      <span class="shape one"></span>
+      <span class="shape two"></span>
+      <div class="copy">
+        <span class="eyebrow">2,400+ verified listings</span>
+        <h1>Your next <span class="gradient text">home</span> is <span id="typewriter"></span><span
+            class="cursor">|</span></h1>
+        <p>Search by location, budget, or type. Every listing checked and updated daily.</p>
+        <div class="search bar">
+          <input placeholder="Location">
+          <select>
+            <option>Budget</option>
+            <option value="50000-250000">$50k - $250k</option>
+            <option value="250000-500000">$250k - $500k</option>
+            <option value="500000+">$500k+</option>
+
+          </select>
+          <select>
+            <option>Type</option>
+            <option value="apartment">Apartment</option>
+            <option value="house">House</option>
+            <option value="duplex">Duplex</option>
+            <option value="studio">Studio</option>
+          </select>
+          <button>Search</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="section header">
+      <div class="kicker">Featured</div>
+      <h2>Homes people are loving right now</h2>
+    </div>
+    <div class="properties grid">
+      <div class="card">
+        <div class="swatch a"><span class="badge verified">Verified</span></div>
+        <div class="info">
+          <img src="/Assest/image/images 2.jpg" alt="">
+          <div class="title">3-bed family home</div>
+          <div class="location">Port Harcourt, Rivers</div>
+          <div class="price">$210,000</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="swatch b"><span class="badge hot">Hot deal</span></div>
+        <div class="info">
+          <img src="Assest/image/images 3.jpg" alt="">
+          <div class="title">Modern studio loft</div>
+          <div class="location">Lagos, Nigeria</div>
+          <div class="price">$95,000</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="swatch c"><span class="badge new">New</span></div>
+        <div class="info">
+          <img src="Assest/image/images 6.jpg" alt="">
+          <div class="title">Lakeside villa</div>
+          <div class="location">Abuja, Nigeria</div>
+          <div class="price">$340,000</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="swatch d"><span class="badge verified">Verified</span></div>
+        <div class="info">
+          <img src="Assest/image/images 5.jpg" alt="">
+          <div class="title">City centre apartment</div>
+          <div class="location">Port Harcourt, Rivers</div>
+          <div class="price">$150,000</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section header">
+      <div class="kicker">Explore</div>
+      <h2>Browse by neighborhood</h2>
+    </div>
+    <div class="neighborhoods row">
+      <div class="chip">GRA Phase 2</div>
+      <div class="chip">Old GRA</div>
+      <div class="chip">Trans Amadi</div>
+      <div class="chip">Rumuola</div>
+      <div class="chip">D-Line</div>
+    </div>
+
+    <div class="section header">
+      <div class="kicker">Testimonials</div>
+      <h2>What home seekers are saying</h2>
+    </div>
+    <div class="testimonials row">
+      <div class="card">
+        <img class="photo" src="Assest/image/testimonia 3.png" alt="Chidinma O.">
+        <div class="content">
+          <p>Found my apartment in three days. The filters actually work.</p>
+          <div class="name">Chidinma O.</div>
+        </div>
+      </div>
+      <div class="card">
+        <img class="photo" src="Assest/image/testiminia 2.png" alt="Tariebi K.">
+        <div class="content">
+          <p>Verified badge gave me confidence before I even called the agent.</p>
+          <div class="name">Tariebi K.</div>
+        </div>
+      </div>
+      <div class="card">
+        <img class="photo" src="Assest/image/testimonia 1.png" alt="Emeka U.">
+        <div class="content">
+          <p>Booking a viewing straight from the dashboard saved me so much time.</p>
+          <div class="name">Emeka U.</div>
+        </div>
+      </div>
+    </div>
+    <div class="footer bar">
+      <div class="brand line">Corben Estates</div>
+      <div class="signature">
+        <span class="dot strip"><span></span><span></span><span></span></span>
+        Designed &amp; built by <b>BENJAMIN GODSWILL</b>
+        Email: <a href="mailto:bgodswill66@gmail.com">bgodswill66@gmail.com</a>
+        Email: <a href="mailto:bgodswill66@gmail.com">bgodswill66@gmail.com</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <div class="page" id="about">
+    <section class="about hero">
+      <h1>Property search, without the guesswork</h1>
+      <p>Corben Estates connects home seekers with verified agents, so every listing you browse is one you can trust.
+      </p>
+    </section>
+    <div class="values grid">
+      <div class="card">
+        <div class="icon"></div>
+        <img src="/Assest/image/images 1.jpg" alt="">
+        <h3>Verified listings</h3>
+        <p>Every property is checked before it goes live, so there are no surprises at viewing.</p>
+      </div>
+      <div class="card">
+        <div class="icon"></div>
+        <img src="/Assest/image/Agent2.jpg" alt="">
+
+        <h3>Direct to agents</h3>
+        <p>Message and book appointments with agents directly, no middlemen slowing things down.</p>
+      </div>
+      <div class="card">
+        <div class="icon"></div>
+        <img src="Assest/image/Agent 3.jpg" alt="">
+        <h3>Built for both sides</h3>
+        <p>Buyers search with confidence, agents manage listings and appointments in one place.</p>
+      </div>
+    </div>
+    <div class="footer bar">
+      <div class="brand line">Corben Estates</div>
+      <div class="signature">
+        <span class="dot strip"><span></span><span></span><span></span></span>
+        Designed &amp; built by <b>BENJAMIN GODSWILL</b>
+        Email: <a href="mailto:bgodswill66@gmail.com">bgodswill66@gmail.com</a>
+        Email: <a href="mailto:bgodswill66@gmail.com">bgodswill66@gmail.com</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <div class="page" id="faq">
+    <div class="section header">
+      <div class="kicker">Support</div>
+      <h2>Frequently asked questions</h2>
+    </div>
+    <div class="faq wrapper">
+      <details class="item">
+        <summary>How do I know a listing is verified?</summary>
+        <p>Every verified listing carries a green badge and has been confirmed with the agent and property documents.
+        </p>
+      </details>
+      <details class="item">
+        <summary>Can agents and buyers use the same account?</summary>
+        <p>No — you choose your role, buyer or agent, when you sign up, and your dashboard adjusts accordingly.</p>
+      </details>
+      <details class="item">
+        <summary>How does OTP verification work?</summary>
+        <p>After signup, we send a 4-digit code to your phone number to confirm it's really you before your account is
+          active.</p>
+      </details>
+      <details class="item">
+        <summary>Is there a fee to list a property?</summary>
+        <p>Agents can list their first three properties for free, with paid plans for additional listings.</p>
+      </details>
+    </div>
+    <div class="footer bar">
+      <div class="brand line">Corben Estates</div>
+      <div class="signature">
+        <span class="dot strip"><span></span><span></span><span></span></span>
+        Designed &amp; built by <b>BENJAMIN GODSWILL</b>
+        Email: <a href="mailto:bgodswill66@gmail.com">bgodswill66@gmail.com</a>
+        Email: <a href="mailto:bgodswill66@gmail.com">bgodswill66@gmail.com</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <div class="page" id="contact">
+    <div class="section header">
+      <div class="kicker">Get in touch</div>
+      <h2>Contact Corben Estates</h2>
+    </div>
+    <div class="contact wrapper">
+      <div class="info card">
+        <h3>Let's talk</h3>
+        <p>Email: bgodswill66@gmail.com</p>
+        <p>Phone: +234 912 331 4965</p>
+        <p>Office: Port Harcourt, Rivers State</p>
+      </div>
+      <div class="form card">
+        <input placeholder="Full name">
+        <input type="email" placeholder="Email">
+        <textarea rows="4" placeholder="Message"></textarea>
+        <button onclick="handleContactSubmit(this)">Send message</button>
+      </div>
+    </div>
+    <div class="footer bar">
+      <div class="brand line">Corben Estates</div>
+      <div class="signature">
+        <span class="dot strip"><span></span><span></span><span></span></span>
+        Designed &amp; built by <b>BENJAMIN GODSWILL</b>
+        Email: <a href="mailto:bgodswill66@gmail.com">bgodswill66@gmail.com</a>
+        Email: <a href="mailto:bgodswill66@gmail.com">bgodswill66@gmail.com</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- AUTH -->
+  <div class="page" id="auth">
+    <div class="auth wrapper">
+      <div class="card">
+        <div class="brand">Corben Estates</div>
+        <div class="tabs">
+          <button class="active" onclick="showAuth('signup',this)">Sign up</button>
+          <button onclick="showAuth('login',this)">Log in</button>
+          <button onclick="showAuth('otp',this)">OTP</button>
+        </div>
+
+        <div class="auth form active" id="signup">
+          <div class="role toggle"><button class="active">Buyer</button><button class="inactive">Agent</button></div>
+          <input class="field" placeholder="Full name">
+          <input class="field" type="email" placeholder="Email">
+          <input class="field" type="tel" pattern="[0-9+ ]{7,15}" placeholder="Phone number">
+          <button class="submit" onclick="handleSignup(this)">Create account</button>
+        </div>
+
+        <div class="auth form" id="login">
+          <input class="field" type="email" placeholder="Email">
+          <input class="field" type="password" placeholder="Password">
+          <button class="submit" onclick="handleLogin(this)">Log in</button>
+        </div>
+
+        <div class="auth form" id="otp">
+          <p style="text-align:center;color:var(--muted);font-size:13px;margin-bottom:14px;">Code sent to +234 ••• ••90
+          </p>
+          <div class="otp row">
+            <input type="text" inputmode="numeric" pattern="[0-9]" maxlength="1"><input type="text" inputmode="numeric"
+              pattern="[0-9]" maxlength="1"><input type="text" inputmode="numeric" pattern="[0-9]" maxlength="1"><input
+              type="text" inputmode="numeric" pattern="[0-9]" maxlength="1">
+          </div>
+          <button class="submit" onclick="handleOtp(this)">Verify</button>
+        </div>
+      </div>
+    </div>
+    <div class="footer bar">
+      <div class="brand line">Corben Estates</div>
+      <div class="signature">
+        <span class="dot strip"><span></span><span></span><span></span></span>
+        Designed &amp; built by <b>BENJAMIN GODSWILL</b>
+        Email: <a href="mailto:bgodswill66@gmail.com">bgodswill66@gmail.com</a>
+        Email: <a href="mailto:bgodswill66@gmail.com">bgodswill66@gmail.com</a>
+        Email: <a href="mailto:bgodswill66@gmail.com">bgodswill66@gmail.com</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div class="page" id="dashboard">
+    <div class="dashboard wrapper">
+      <div class="sidebar">
+        <div class="brand">Corben Estates</div>
+        <div class="item active"><span class="dot"></span><span>Listings</span></div>
+        <div class="item"><span class="dot"></span><span>Saved</span></div>
+        <div class="item"><span class="dot"></span><span>Appointments</span></div>
+        <div class="item"><span class="dot"></span><span>Messages</span></div>
+        <div class="item"><span class="dot"></span><span>Settings</span></div>
+      </div>
+      <div class="content">
+        <div class="greeting">Welcome back, Ben</div>
+        <div class="metrics">
+          <div class="card one">
+            <div class="label">Saved properties</div>
+            <div class="value">12</div>
+          </div>
+          <div class="card two">
+            <div class="label">Active appointments</div>
+            <div class="value">3</div>
+          </div>
+          <div class="card three">
+            <div class="label">Unread messages</div>
+            <div class="value">5</div>
+          </div>
+        </div>
+        <div class="calendar strip">
+          <div class="day" onclick="selectDay(this)">Mon<br>3</div>
+          <div class="day today" onclick="selectDay(this)">Tue<br>4</div>
+          <div class="day" onclick="selectDay(this)">Wed<br>5</div>
+          <div class="day" onclick="selectDay(this)">Thu<br>6</div>
+          <div class="day" onclick="selectDay(this)">Fri<br>7</div>
+          <div class="day" onclick="selectDay(this)">Sat<br>8</div>
+          <div class="day" onclick="selectDay(this)">Sun<br>9</div>
+
+        </div>
+        <div class="listing grid">
+          <div class="card">
+            <img class="thumb" src="Assest/image/images 2.jpg" alt="3-bed home">
+            <div class="content">
+              <p>3-bed home</p>
+              <p class="price">$210k</p>
+            </div>
+          </div>
+          <div class="card">
+            <img class="thumb" src="Assest/image/images 3.jpg" alt="Studio loft">
+            <div class="content">
+              <p>Studio loft</p>
+              <p class="price">$95k</p>
+            </div>
+          </div>
+          <div class="card">
+            <img class="thumb" src="Assest/image/images 6.jpg" alt="Lakeside villa">
+            <div class="content">
+              <p>Lakeside villa</p>
+              <p class="price">$340k</p>
+            </div>
+          </div>
+          <div class="card">
+            <img class="thumb" src="Assest/image/images 5.jpg" alt="City apartment">
+            <div class="content">
+              <p>City apartment</p>
+              <p class="price">$150k</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer bar">
+      <div class="brand line">Corben Estates</div>
+      <div class="signature">
+        <span class="dot strip"><span></span><span></span><span></span></span>
+        Designed &amp; built by <b>BENJAMIN GODSWILL</b>
+        Email: <a href="mailto:bgodswill66@gmail.com">bgodswill66@gmail.com</a>
+        Email: <a href="mailto:bgodswill66@gmail.com">bgodswill66@gmail.com</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+
+</html>
