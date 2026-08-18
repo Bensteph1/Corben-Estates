@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&display=swap"
     rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="style.css">
 </head>
 
@@ -30,8 +31,8 @@
       <li data-nav="dashboard" onclick="showPage('dashboard',this)">Dashboard</li>
     </ul>
     <div class="actions">
-      <button class="ghost" onclick="showPage('auth')">Log in</button>
-      <button class="solid" onclick="showPage('auth')">Sign up</button>
+      <button class="ghost" onclick="openAuth('login')">Log in</button>
+      <button class="solid" onclick="openAuth('signup')">Sign up</button>
     </div>
   </nav>
 
@@ -48,18 +49,21 @@
         <div class="search bar">
           <input placeholder="Location">
           <select>
-            <option>Budget</option>
-            <option value="50000-250000">$50k - $250k</option>
-            <option value="250000-500000">$250k - $500k</option>
-            <option value="500000+">$500k+</option>
-
+            <option value="">Budget</option>
+            <option value="0-20000000">Under ₦20M</option>
+            <option value="20000000-50000000">₦20M - ₦50M</option>
+            <option value="50000000-100000000">₦50M - ₦100M</option>
+            <option value="100000000-200000000">₦100M - ₦200M</option>
+            <option value="200000000+">₦200M+</option>
           </select>
           <select>
-            <option>Type</option>
+            <option value="">Type</option>
             <option value="apartment">Apartment</option>
             <option value="house">House</option>
             <option value="duplex">Duplex</option>
             <option value="studio">Studio</option>
+            <option value="villa">Villa</option>
+
           </select>
           <button>Search</button>
         </div>
@@ -70,55 +74,69 @@
       <div class="kicker">Featured</div>
       <h2>Homes people are loving right now</h2>
     </div>
-    <div class="properties grid">
-      <div class="card">
-        <div class="swatch a"><span class="badge verified">Verified</span></div>
-        <div class="info">
-          <img src="/Assest/image/images 2.jpg" alt="">
-          <div class="title">3-bed family home</div>
-          <div class="location">Port Harcourt, Rivers</div>
-          <div class="price">$210,000</div>
-        </div>
-      </div>
-      <div class="card">
-        <div class="swatch b"><span class="badge hot">Hot deal</span></div>
-        <div class="info">
-          <img src="Assest/image/images 3.jpg" alt="">
-          <div class="title">Modern studio loft</div>
-          <div class="location">Lagos, Nigeria</div>
-          <div class="price">$95,000</div>
-        </div>
-      </div>
-      <div class="card">
-        <div class="swatch c"><span class="badge new">New</span></div>
-        <div class="info">
-          <img src="Assest/image/images 6.jpg" alt="">
-          <div class="title">Lakeside villa</div>
-          <div class="location">Abuja, Nigeria</div>
-          <div class="price">$340,000</div>
-        </div>
-      </div>
-      <div class="card">
-        <div class="swatch d"><span class="badge verified">Verified</span></div>
-        <div class="info">
-          <img src="Assest/image/images 5.jpg" alt="">
-          <div class="title">City centre apartment</div>
-          <div class="location">Port Harcourt, Rivers</div>
-          <div class="price">$150,000</div>
-        </div>
+
+    <div class="section header" style="padding-top:0;padding-bottom:14px;">
+      <div class="neighborhoods row">
+        <button class="chip active" onclick="filterByLocation('all', this)">All</button>
+        <button class="chip" onclick="filterByLocation('Port Harcourt', this)">Port Harcourt</button>
+        <button class="chip" onclick="filterByLocation('Lagos', this)">Lagos</button>
+        <button class="chip" onclick="filterByLocation('Abuja', this)">Abuja</button>
       </div>
     </div>
 
-    <div class="section header">
-      <div class="kicker">Explore</div>
-      <h2>Browse by neighborhood</h2>
-    </div>
-    <div class="neighborhoods row">
-      <div class="chip">GRA Phase 2</div>
-      <div class="chip">Old GRA</div>
-      <div class="chip">Trans Amadi</div>
-      <div class="chip">Rumuola</div>
-      <div class="chip">D-Line</div>
+    <div class="properties grid">
+      <div class="card" data-location="Port Harcourt" data-id="p1" data-title="3-bed family home"
+        data-price="₦85,000,000" data-thumb="Assest/image/images 2.jpg">
+        <div class="photo">
+          <img src="Assest/image/images 2.jpg" alt="3-bed family home">
+          <span class="badge verified">Verified</span>
+          <button class="heart btn" onclick="toggleSave(this)"><i class="fa-regular fa-heart"></i></button>
+        </div>
+        <div class="info">
+          <div class="title">3-bed family home</div>
+          <div class="location"><i class="fa-solid fa-location-dot"></i> Port Harcourt, Rivers</div>
+          <div class="price">₦85,000,000</div>
+        </div>
+      </div>
+      <div class="card" data-location="Lagos" data-id="p2" data-title="Modern studio loft" data-price="₦35,000,000"
+        data-thumb="Assest/image/images 3.jpg">
+        <div class="photo">
+          <img src="Assest/image/images 3.jpg" alt="Modern studio loft">
+          <span class="badge hot">Hot deal</span>
+          <button class="heart btn" onclick="toggleSave(this)"><i class="fa-regular fa-heart"></i></button>
+        </div>
+        <div class="info">
+          <div class="title">Modern studio loft</div>
+          <div class="location"><i class="fa-solid fa-location-dot"></i> Lagos, Nigeria</div>
+          <div class="price">₦35,000,000</div>
+        </div>
+      </div>
+      <div class="card" data-location="Abuja" data-id="p3" data-title="Lakeside villa" data-price="₦120,000,000"
+        data-thumb="Assest/image/images 6.jpg">
+        <div class="photo">
+          <img src="Assest/image/images 6.jpg" alt="Lakeside villa">
+          <span class="badge new">New</span>
+          <button class="heart btn" onclick="toggleSave(this)"><i class="fa-regular fa-heart"></i></button>
+        </div>
+        <div class="info">
+          <div class="title">Lakeside villa</div>
+          <div class="location"><i class="fa-solid fa-location-dot"></i> Abuja, Nigeria</div>
+          <div class="price">₦120,000,000</div>
+        </div>
+      </div>
+      <div class="card" data-location="Port Harcourt" data-id="p4" data-title="City centre apartment"
+        data-price="₦55,000,000" data-thumb="Assest/image/images 5.jpg">
+        <div class="photo">
+          <img src="Assest/image/images 5.jpg" alt="City centre apartment">
+          <span class="badge verified">Verified</span>
+          <button class="heart btn" onclick="toggleSave(this)"><i class="fa-regular fa-heart"></i></button>
+        </div>
+        <div class="info">
+          <div class="title">City centre apartment</div>
+          <div class="location"><i class="fa-solid fa-location-dot"></i> Port Harcourt, Rivers</div>
+          <div class="price">₦55,000,000</div>
+        </div>
+      </div>
     </div>
 
     <div class="section header">
@@ -127,35 +145,58 @@
     </div>
     <div class="testimonials row">
       <div class="card">
-        <img class="photo" src="Assest/image/testimonia 3.png" alt="Chidinma O.">
+        <img class="photo" src="Assest/image/testimonia 1.png" alt="Chidinma O.">
         <div class="content">
           <p>Found my apartment in three days. The filters actually work.</p>
           <div class="name">Chidinma O.</div>
         </div>
       </div>
       <div class="card">
-        <img class="photo" src="Assest/image/testiminia 2.png" alt="Tariebi K.">
+        <img class="photo" src="Assest/image/testiminia 2.png
+        " alt="Tariebi K.">
         <div class="content">
           <p>Verified badge gave me confidence before I even called the agent.</p>
           <div class="name">Tariebi K.</div>
         </div>
       </div>
       <div class="card">
-        <img class="photo" src="Assest/image/testimonia 1.png" alt="Emeka U.">
+        <img class="photo" src="Assest/image/testimonia 3.png" alt="Emeka U.">
         <div class="content">
           <p>Booking a viewing straight from the dashboard saved me so much time.</p>
           <div class="name">Emeka U.</div>
         </div>
       </div>
     </div>
-    <div class="footer bar">
-      <div class="brand line">Corben Estates</div>
-      <div class="signature">
-        <span class="dot strip"><span></span><span></span><span></span></span>
-        Designed &amp; built by <b>BENJAMIN GODSWILL</b>
-        Email: <a href="mailto:bgodswill66@gmail.com">bgodswill66@gmail.com</a>
+
+    <footer class="site footer">
+      <div class="footer top">
+        <div class="footer brand">
+          <div class="brand line">Corben Estates</div>
+          <p>Connecting home seekers with verified agents across Nigeria.</p>
+        </div>
+        <div class="footer col">
+          <div class="col title">Explore</div>
+          <a onclick="showPage('home', document.querySelector('[data-nav=home]'))">Home</a>
+          <a onclick="showPage('about', document.querySelector('[data-nav=about]'))">About</a>
+          <a onclick="showPage('faq', document.querySelector('[data-nav=faq]'))">FAQ</a>
+          <a onclick="showPage('contact', document.querySelector('[data-nav=contact]'))">Contact</a>
+        </div>
+        <div class="footer col">
+          <div class="col title">Connect</div>
+          <div class="social row">
+            <a href="https://www.linkedin.com/in/benjamin-god-s-will-a16844426" target="_blank" aria-label="LinkedIn"><i
+                class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+          </div>
+        </div>
       </div>
-    </div>
+      <div class="footer bottom">
+        <span class="dot strip"><span></span><span></span><span></span></span>
+        Designed &amp; built by <b>Benjamin Godswill</b> · Group 4 Project
+      </div>
+    </footer>
   </div>
 
   <!-- ABOUT -->
@@ -167,33 +208,50 @@
     </section>
     <div class="values grid">
       <div class="card">
-        <div class="icon"></div>
-        <img src="/Assest/image/images 1.jpg" alt="">
+        <div class="icon"><i class="fa-solid fa-shield-halved"></i></div>
         <h3>Verified listings</h3>
         <p>Every property is checked before it goes live, so there are no surprises at viewing.</p>
       </div>
       <div class="card">
-        <div class="icon"></div>
-        <img src="/Assest/image/Agent2.jpg" alt="">
-
+        <div class="icon"><i class="fa-solid fa-comments"></i></div>
         <h3>Direct to agents</h3>
         <p>Message and book appointments with agents directly, no middlemen slowing things down.</p>
       </div>
       <div class="card">
-        <div class="icon"></div>
-        <img src="Assest/image/Agent 3.jpg" alt="">
+        <div class="icon"><i class="fa-solid fa-handshake"></i></div>
         <h3>Built for both sides</h3>
         <p>Buyers search with confidence, agents manage listings and appointments in one place.</p>
       </div>
     </div>
-    <div class="footer bar">
-      <div class="brand line">Corben Estates</div>
-      <div class="signature">
-        <span class="dot strip"><span></span><span></span><span></span></span>
-        Designed &amp; built by <b>BENJAMIN GODSWILL</b>
-        Email: <a href="mailto:bgodswill66@gmail.com">bgodswill66@gmail.com</a>
+    <footer class="site footer">
+      <div class="footer top">
+        <div class="footer brand">
+          <div class="brand line">Corben Estates</div>
+          <p>Connecting home seekers with verified agents across Nigeria.</p>
+        </div>
+        <div class="footer col">
+          <div class="col title">Explore</div>
+          <a onclick="showPage('home', document.querySelector('[data-nav=home]'))">Home</a>
+          <a onclick="showPage('about', document.querySelector('[data-nav=about]'))">About</a>
+          <a onclick="showPage('faq', document.querySelector('[data-nav=faq]'))">FAQ</a>
+          <a onclick="showPage('contact', document.querySelector('[data-nav=contact]'))">Contact</a>
+        </div>
+        <div class="footer col">
+          <div class="col title">Connect</div>
+          <div class="social row">
+            <a href="https://www.linkedin.com/in/benjamin-god-s-will-a16844426" target="_blank" aria-label="LinkedIn"><i
+                class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+          </div>
+        </div>
       </div>
-    </div>
+      <div class="footer bottom">
+        <span class="dot strip"><span></span><span></span><span></span></span>
+        Designed &amp; built by <b>Benjamin Godswill</b> · Group 4 Project
+      </div>
+    </footer>
   </div>
 
   <!-- FAQ -->
@@ -204,32 +262,53 @@
     </div>
     <div class="faq wrapper">
       <details class="item">
-        <summary>How do I know a listing is verified?</summary>
+        <summary>How do I know a listing is verified?<i class="fa-solid fa-chevron-right"></i></summary>
         <p>Every verified listing carries a green badge and has been confirmed with the agent and property documents.
         </p>
       </details>
       <details class="item">
-        <summary>Can agents and buyers use the same account?</summary>
+        <summary>Can agents and buyers use the same account?<i class="fa-solid fa-chevron-right"></i></summary>
         <p>No — you choose your role, buyer or agent, when you sign up, and your dashboard adjusts accordingly.</p>
       </details>
       <details class="item">
-        <summary>How does OTP verification work?</summary>
+        <summary>How does OTP verification work?<i class="fa-solid fa-chevron-right"></i></summary>
         <p>After signup, we send a 4-digit code to your phone number to confirm it's really you before your account is
           active.</p>
       </details>
       <details class="item">
-        <summary>Is there a fee to list a property?</summary>
+        <summary>Is there a fee to list a property?<i class="fa-solid fa-chevron-right"></i></summary>
         <p>Agents can list their first three properties for free, with paid plans for additional listings.</p>
       </details>
     </div>
-    <div class="footer bar">
-      <div class="brand line">Corben Estates</div>
-      <div class="signature">
-        <span class="dot strip"><span></span><span></span><span></span></span>
-        Designed &amp; built by <b>BENJAMIN GODSWILL</b>
-        Email: <a href="mailto:bgodswill66@gmail.com">bgodswill66@gmail.com</a>
+    <footer class="site footer">
+      <div class="footer top">
+        <div class="footer brand">
+          <div class="brand line">Corben Estates</div>
+          <p>Connecting home seekers with verified agents across Nigeria.</p>
+        </div>
+        <div class="footer col">
+          <div class="col title">Explore</div>
+          <a onclick="showPage('home', document.querySelector('[data-nav=home]'))">Home</a>
+          <a onclick="showPage('about', document.querySelector('[data-nav=about]'))">About</a>
+          <a onclick="showPage('faq', document.querySelector('[data-nav=faq]'))">FAQ</a>
+          <a onclick="showPage('contact', document.querySelector('[data-nav=contact]'))">Contact</a>
+        </div>
+        <div class="footer col">
+          <div class="col title">Connect</div>
+          <div class="social row">
+            <a href="https://www.linkedin.com/in/benjamin-god-s-will-a16844426" target="_blank" aria-label="LinkedIn"><i
+                class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+          </div>
+        </div>
       </div>
-    </div>
+      <div class="footer bottom">
+        <span class="dot strip"><span></span><span></span><span></span></span>
+        Designed &amp; built by <b>Benjamin Godswill</b> · Group 4 Project
+      </div>
+    </footer>
   </div>
 
   <!-- CONTACT -->
@@ -241,9 +320,9 @@
     <div class="contact wrapper">
       <div class="info card">
         <h3>Let's talk</h3>
-        <p>Email: bgodswill66@gmail.com</p>
-        <p>Phone: +234 912 331 4965</p>
-        <p>Office: Port Harcourt, Rivers State</p>
+        <p><i class="fa-solid fa-envelope"></i> hello@corbenestates.ng</p>
+        <p><i class="fa-solid fa-phone"></i> +234 912 331 4965</p>
+        <p><i class="fa-solid fa-location-dot"></i> Port Harcourt, Rivers State</p>
       </div>
       <div class="form card">
         <input placeholder="Full name">
@@ -252,138 +331,227 @@
         <button onclick="handleContactSubmit(this)">Send message</button>
       </div>
     </div>
-    <div class="footer bar">
-      <div class="brand line">Corben Estates</div>
-      <div class="signature">
-        <span class="dot strip"><span></span><span></span><span></span></span>
-        Designed &amp; built by <b>BENJAMIN GODSWILL</b>
-        Email: <a href="mailto:bgodswill66@gmail.com">bgodswill66@gmail.com</a>
+    <footer class="site footer">
+      <div class="footer top">
+        <div class="footer brand">
+          <div class="brand line">Corben Estates</div>
+          <p>Connecting home seekers with verified agents across Nigeria.</p>
+        </div>
+        <div class="footer col">
+          <div class="col title">Explore</div>
+          <a onclick="showPage('home', document.querySelector('[data-nav=home]'))">Home</a>
+          <a onclick="showPage('about', document.querySelector('[data-nav=about]'))">About</a>
+          <a onclick="showPage('faq', document.querySelector('[data-nav=faq]'))">FAQ</a>
+          <a onclick="showPage('contact', document.querySelector('[data-nav=contact]'))">Contact</a>
+        </div>
+        <div class="footer col">
+          <div class="col title">Connect</div>
+          <div class="social row">
+            <a href="https://www.linkedin.com/in/benjamin-god-s-will-a16844426" target="_blank" aria-label="LinkedIn"><i
+                class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+          </div>
+        </div>
       </div>
-    </div>
+      <div class="footer bottom">
+        <span class="dot strip"><span></span><span></span><span></span></span>
+        Designed &amp; built by <b>Benjamin Godswill</b> · Group 4 Project
+      </div>
+    </footer>
   </div>
 
-  <!-- AUTH -->
+  <!-- AUTH (no nav, no footer) -->
   <div class="page" id="auth">
     <div class="auth wrapper">
-      <div class="card">
+      <a class="back link" onclick="showPage('home', document.querySelector('[data-nav=home]'))"><i
+          class="fa-solid fa-arrow-left"></i> Back to home</a>
+
+      <div class="card" id="signup">
         <div class="brand">Corben Estates</div>
-        <div class="tabs">
-          <button class="active" onclick="showAuth('signup',this)">Sign up</button>
-          <button onclick="showAuth('login',this)">Log in</button>
-          <button onclick="showAuth('otp',this)">OTP</button>
+        <div class="step">Create your account</div>
+        <div class="role toggle">
+          <button class="active" onclick="selectRole('buyer', this)">Buyer</button>
+          <button class="inactive" onclick="selectRole('agent', this)">Agent</button>
         </div>
-
-        <div class="auth form active" id="signup">
-          <div class="role toggle"><button class="active">Buyer</button><button class="inactive">Agent</button></div>
-          <input class="field" placeholder="Full name">
-          <input class="field" type="email" placeholder="Email">
-          <input class="field" type="tel" pattern="[0-9+ ]{7,15}" placeholder="Phone number">
-          <button class="submit" onclick="handleSignup(this)">Create account</button>
-        </div>
-
-        <div class="auth form" id="login">
-          <input class="field" type="email" placeholder="Email">
-          <input class="field" type="password" placeholder="Password">
-          <button class="submit" onclick="handleLogin(this)">Log in</button>
-        </div>
-
-        <div class="auth form" id="otp">
-          <p style="text-align:center;color:var(--muted);font-size:13px;margin-bottom:14px;">Code sent to +234 ••• ••90
-          </p>
-          <div class="otp row">
-            <input type="text" inputmode="numeric" pattern="[0-9]" maxlength="1"><input type="text" inputmode="numeric"
-              pattern="[0-9]" maxlength="1"><input type="text" inputmode="numeric" pattern="[0-9]" maxlength="1"><input
-              type="text" inputmode="numeric" pattern="[0-9]" maxlength="1">
-          </div>
-          <button class="submit" onclick="handleOtp(this)">Verify</button>
-        </div>
+        <input class="field" placeholder="Full name">
+        <input class="field" type="email" placeholder="Email">
+        <input class="field" type="tel" pattern="[0-9+ ]{7,15}" placeholder="Phone number">
+        <input class="field agent only" placeholder="Agency name" style="display:none;">
+        <button class="submit" onclick="handleSignup(this)">Create account</button>
+        <p class="switch link">Already have an account? <a onclick="openAuth('login')">Log in</a></p>
       </div>
-    </div>
-    <div class="footer bar">
-      <div class="brand line">Corben Estates</div>
-      <div class="signature">
-        <span class="dot strip"><span></span><span></span><span></span></span>
-        Designed &amp; built by <b>BENJAMIN GODSWILL</b>
-        Email: <a href="mailto:bgodswill66@gmail.com">bgodswill66@gmail.com</a>
+
+      <div class="card" id="login" style="display:none;">
+        <div class="brand">Corben Estates</div>
+        <div class="step">Log in to your account</div>
+        <input class="field" type="email" placeholder="Email">
+        <input class="field" type="password" placeholder="Password">
+        <button class="submit" onclick="handleLogin(this)">Log in</button>
+        <p class="switch link">New here? <a onclick="openAuth('signup')">Create an account</a></p>
+      </div>
+
+      <div class="card" id="otp" style="display:none;">
+        <div class="brand">Corben Estates</div>
+        <div class="step">Verify your number</div>
+        <p style="text-align:center;color:var(--muted);font-size:13px;margin-bottom:14px;">Code sent to +234 ••• ••90
+        </p>
+        <div class="otp row">
+          <input type="text" inputmode="numeric" pattern="[0-9]" maxlength="1"><input type="text" inputmode="numeric"
+            pattern="[0-9]" maxlength="1"><input type="text" inputmode="numeric" pattern="[0-9]" maxlength="1"><input
+            type="text" inputmode="numeric" pattern="[0-9]" maxlength="1">
+        </div>
+        <button class="submit" onclick="handleOtp(this)">Verify</button>
       </div>
     </div>
   </div>
 
-  <!-- DASHBOARD -->
+  <!-- DASHBOARD (no public nav, no footer, own header) -->
   <div class="page" id="dashboard">
+    <header class="dashboard topbar">
+      <div class="logo">Corben Estates</div>
+      <div class="user area">
+        <span><i class="fa-solid fa-circle-user"></i> Ben</span>
+        <button class="ghost small" onclick="showPage('home', document.querySelector('[data-nav=home]'))">Log
+          out</button>
+      </div>
+    </header>
+    <div class="dashboard heading">Welcome back, Ben</div>
     <div class="dashboard wrapper">
       <div class="sidebar">
-        <div class="brand">Corben Estates</div>
-        <div class="item active"><span class="dot"></span><span>Listings</span></div>
-        <div class="item"><span class="dot"></span><span>Saved</span></div>
-        <div class="item"><span class="dot"></span><span>Appointments</span></div>
-        <div class="item"><span class="dot"></span><span>Messages</span></div>
-        <div class="item"><span class="dot"></span><span>Settings</span></div>
+        <div class="item active" onclick="showDashboardPanel('panel-listings', this)"><i
+            class="fa-solid fa-house"></i><span>Listings</span></div>
+        <div class="item" onclick="showDashboardPanel('panel-saved', this)"><i
+            class="fa-solid fa-heart"></i><span>Saved</span></div>
+        <div class="item" onclick="showDashboardPanel('panel-appointments', this)"><i
+            class="fa-solid fa-calendar-check"></i><span>Appointments</span></div>
+        <div class="item" onclick="showPage('contact', document.querySelector('[data-nav=contact]'))"><i
+            class="fa-solid fa-message"></i><span>Messages</span></div>
+        <div class="item" onclick="toggleSettings(this)"><i class="fa-solid fa-gear"></i><span>Settings</span> <i
+            class="fa-solid fa-chevron-right settings caret"></i></div>
+        <div class="sub settings" id="settingsSub">
+          <div class="sub item" onclick="selectSettingsSub(this,'panel-account')">Account</div>
+          <div class="sub item" onclick="selectSettingsSub(this,'panel-notifications')">Notifications</div>
+          <div class="sub item" onclick="selectSettingsSub(this,'panel-privacy')">Privacy</div>
+        </div>
       </div>
       <div class="content">
-        <div class="greeting">Welcome back, Ben</div>
-        <div class="metrics">
-          <div class="card one">
-            <div class="label">Saved properties</div>
-            <div class="value">12</div>
-          </div>
-          <div class="card two">
-            <div class="label">Active appointments</div>
-            <div class="value">3</div>
-          </div>
-          <div class="card three">
-            <div class="label">Unread messages</div>
-            <div class="value">5</div>
-          </div>
-        </div>
-        <div class="calendar strip">
-          <div class="day" onclick="selectDay(this)">Mon<br>3</div>
-          <div class="day today" onclick="selectDay(this)">Tue<br>4</div>
-          <div class="day" onclick="selectDay(this)">Wed<br>5</div>
-          <div class="day" onclick="selectDay(this)">Thu<br>6</div>
-          <div class="day" onclick="selectDay(this)">Fri<br>7</div>
-          <div class="day" onclick="selectDay(this)">Sat<br>8</div>
-          <div class="day" onclick="selectDay(this)">Sun<br>9</div>
 
+        <!-- LISTINGS PANEL (default) -->
+        <div class="dashboard panel active" id="panel-listings">
+          <div class="metrics">
+            <div class="card one">
+              <div class="label">Saved properties</div>
+              <div class="value" id="savedCount">12</div>
+            </div>
+            <div class="card two">
+              <div class="label">Active appointments</div>
+              <div class="value" id="apptCount">3</div>
+            </div>
+            <div class="card three">
+              <div class="label">Unread messages</div>
+              <div class="value">5</div>
+            </div>
+          </div>
+          <div class="calendar strip">
+            <div class="day" onclick="selectDay(this)">Mon<br>3</div>
+            <div class="day today" onclick="selectDay(this)">Tue<br>4</div>
+            <div class="day" onclick="selectDay(this)">Wed<br>5</div>
+            <div class="day" onclick="selectDay(this)">Thu<br>6</div>
+            <div class="day" onclick="selectDay(this)">Fri<br>7</div>
+            <div class="day" onclick="selectDay(this)">Sat<br>8</div>
+            <div class="day" onclick="selectDay(this)">Sun<br>9</div>
+          </div>
+          <div class="listing grid">
+            <div class="card">
+              <img class="thumb" src="Assest/image/images 2.jpg" alt="3-bed home">
+              <div class="content">
+                <p>3-bed home</p>
+                <p class="price">₦85M</p>
+              </div>
+            </div>
+            <div class="card">
+              <img class="thumb" src="Assest/image/images 3.jpg" alt="Studio loft">
+              <div class="content">
+                <p>Studio loft</p>
+                <p class="price">₦35M</p>
+              </div>
+            </div>
+            <div class="card">
+              <img class="thumb" src="Assest/image/images 6.jpg" alt="Lakeside villa">
+              <div class="content">
+                <p>Lakeside villa</p>
+                <p class="price">₦120M</p>
+              </div>
+            </div>
+            <div class="card">
+              <img class="thumb" src="Assest/image/images 5.jpg" alt="City apartment">
+              <div class="content">
+                <p>City apartment</p>
+                <p class="price">₦55M</p>
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="listing grid">
-          <div class="card">
-            <img class="thumb" src="Assest/image/images 2.jpg" alt="3-bed home">
-            <div class="content">
-              <p>3-bed home</p>
-              <p class="price">$210k</p>
-            </div>
-          </div>
-          <div class="card">
-            <img class="thumb" src="Assest/image/images 3.jpg" alt="Studio loft">
-            <div class="content">
-              <p>Studio loft</p>
-              <p class="price">$95k</p>
-            </div>
-          </div>
-          <div class="card">
-            <img class="thumb" src="Assest/image/images 6.jpg" alt="Lakeside villa">
-            <div class="content">
-              <p>Lakeside villa</p>
-              <p class="price">$340k</p>
-            </div>
-          </div>
-          <div class="card">
-            <img class="thumb" src="Assest/image/images 5.jpg" alt="City apartment">
-            <div class="content">
-              <p>City apartment</p>
-              <p class="price">$150k</p>
-            </div>
+
+        <!-- SAVED PANEL -->
+        <div class="dashboard panel" id="panel-saved">
+          <h3 class="panel title">Saved properties</h3>
+          <div class="listing grid" id="savedGrid">
+            <p class="empty state">No saved properties yet — tap the heart icon on any listing to save it here.</p>
           </div>
         </div>
-      </div>
-    </div>
-    <div class="footer bar">
-      <div class="brand line">Corben Estates</div>
-      <div class="signature">
-        <span class="dot strip"><span></span><span></span><span></span></span>
-        Designed &amp; built by <b>BENJAMIN GODSWILL</b>
-        Email: <a href="mailto:bgodswill66@gmail.com">bgodswill66@gmail.com</a>
+
+        <!-- APPOINTMENTS PANEL -->
+        <div class="dashboard panel" id="panel-appointments">
+          <h3 class="panel title">Your appointments</h3>
+          <div class="appointment form">
+            <input id="apptProperty" placeholder="Property to view">
+            <input id="apptDate" type="date">
+            <button onclick="addAppointment()">Add appointment</button>
+          </div>
+          <ul class="appointment list" id="appointmentList">
+            <li>3-bed family home <span>Aug 20, 2026</span></li>
+            <li>Lakeside villa <span>Aug 22, 2026</span></li>
+            <li>City centre apartment <span>Aug 25, 2026</span></li>
+          </ul>
+        </div>
+
+        <!-- ACCOUNT SETTINGS PANEL -->
+        <div class="dashboard panel" id="panel-account">
+          <h3 class="panel title">Account settings</h3>
+          <div class="settings form">
+            <input placeholder="Full name" value="Ben">
+            <input type="email" placeholder="Email" value="bgodswill66@gmail.com">
+            <input type="tel" placeholder="Phone number" value="+234 800 000 0000">
+            <button onclick="handleSettingsSave(this)">Save changes</button>
+          </div>
+        </div>
+
+        <!-- NOTIFICATIONS SETTINGS PANEL -->
+        <div class="dashboard panel" id="panel-notifications">
+          <h3 class="panel title">Notification preferences</h3>
+          <div class="settings form">
+            <label class="toggle row"><input type="checkbox" checked> Email me about new matching listings</label>
+            <label class="toggle row"><input type="checkbox" checked> SMS reminders for upcoming appointments</label>
+            <label class="toggle row"><input type="checkbox"> Weekly market summary</label>
+            <button onclick="handleSettingsSave(this)">Save changes</button>
+          </div>
+        </div>
+
+        <!-- PRIVACY SETTINGS PANEL -->
+        <div class="dashboard panel" id="panel-privacy">
+          <h3 class="panel title">Privacy</h3>
+          <div class="settings form">
+            <label class="toggle row"><input type="checkbox" checked> Allow agents to see when I've viewed a
+              listing</label>
+            <label class="toggle row"><input type="checkbox"> Show my profile to other buyers</label>
+            <button onclick="handleSettingsSave(this)">Save changes</button>
+            <button class="danger" onclick="handleDeleteAccount(this)">Delete account</button>
+          </div>
+        </div>
+
       </div>
     </div>
   </div>
